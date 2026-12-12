@@ -1,2 +1,6 @@
 install/production.env
 install/traefik/acme.json
+
+# Certificats de dev Traefik : regénérer avec install/gen-dev-certs.sh
+**/traefik/certs/*.key
+**/traefik/certs/acme.json

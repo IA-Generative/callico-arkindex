@@ -58,6 +58,12 @@ les principaux fichiers à connaître.
   `install/traefik/certs/` et renseigner les variables `TRAEFIK_TLS_CERT_FILE` et
   `TRAEFIK_TLS_KEY_FILE` (fichier d'environnement) pour qu'il soit utilisé à la
   place du certificat par défaut de Traefik.
+- Les certificats de développement Traefik ne sont plus versionnés (les clés
+  privées restent locales) : après un clone, générer la CA de dev et le
+  certificat `traefik.localhost` via `./install/gen-dev-certs.sh [dossier]`
+  (par défaut `callico/traefik/certs`, idem pour `callico-bck/traefik/certs`).
+  L'ancienne `default.key` committée historiquement est une clé de dev
+  (`CN=traefik.localhost`) : la regénérer si vous l'utiliez.
 - Le script `install.sh` attend automatiquement que PostgreSQL soit prêt avant
   d'exécuter les migrations, ce qui évite de relancer manuellement l'installation
   lorsque la base de données démarre lentement.
